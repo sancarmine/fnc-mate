@@ -11,7 +11,7 @@
 |---|---|
 | `FncMate.exe` | 더블클릭 실행기(윈도우). 내장된 HTML을 `%TEMP%\FncMate\`에 풀고 Edge(없으면 Chrome) 앱 창으로 연다 |
 | `FncMate.html` | 같은 프로그램을 한 파일로 만든 것. 맥·리눅스 포함 아무 브라우저로 바로 연다 |
-| `읽어주세요.txt` | 사용자용 설명서 (저장소의 [`dist/읽어주세요.txt`](dist/읽어주세요.txt)와 같음) |
+| `FncMate-ReadMe.txt` | 사용자용 설명서 (저장소의 [`dist/읽어주세요.txt`](dist/읽어주세요.txt)와 같음. GitHub가 한글 파일 이름을 못 받아서 영문 이름으로 올림) |
 
 > `FncMate.exe`는 코드 서명이 없어서 처음 실행할 때 "Windows의 PC 보호" 창이 뜰 수 있다. **추가 정보 → 실행**을 누르면 된다. 꺼림칙하면 `FncMate.html`을 쓰거나 직접 빌드하면 된다.
 
