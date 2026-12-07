@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fn/c 메이트 — 핵·세포질 형광 비율 계산기</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='14' ry='11' fill='%23b60005' fill-opacity='.85'/%3E%3Ccircle cx='15' cy='16' r='6' fill='%232f6fe4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="14" ry="11" fill="#b60005" fill-opacity=".85"/><circle cx="15" cy="16" r="6" fill="#2f6fe4"/><circle cx="15" cy="16" r="6" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/></svg>
+    <div><h1>Fn/c 메이트</h1><p>핵·세포질 형광 비율 계산기</p></div>
+  </div>
+  <div class="top-actions">
+    <span class="privacy"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h.5A1.5 1.5 0 0 1 14 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5v-5A1.5 1.5 0 0 1 3.5 7H4Zm1.5 0h5V5a2.5 2.5 0 0 0-5 0v2Z" fill="currentColor"/></svg>사진은 이 컴퓨터 밖으로 나가지 않아요</span>
+    <button id="btnHelp" class="btn ghost">사용법</button>
+    <button id="btnAnalyzeAll" class="btn">전체 분석</button>
+    <button id="btnExport" class="btn primary">엑셀로 저장</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="side">
+    <section class="panel">
+      <h2><span class="step">1</span>사진 불러오기</h2>
+      <label id="drop" class="drop">
+        <input id="fileInput" type="file" multiple accept=".jpg,.jpeg,.png,.bmp,.tif,.tiff">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <strong>사진을 여기로 끌어다 놓기</strong>
+        <span>또는 눌러서 고르기 · JPG, PNG, TIFF</span>
+      </label>
+      <p class="hint">위상차 · DAPI · TRITC 세 장이 한 세트예요. 사진 색과 파일 이름을 보고 자동으로 나눠요. 여러 세트를 한꺼번에 넣어도 돼요.</p>
+    </section>
+
+    <section class="panel grow">
+      <div class="panel-head"><h2><span class="step">2</span>세트 확인</h2><button id="btnAddSet" class="btn tiny ghost">+ 빈 세트</button></div>
+      <div id="setList" class="set-list"></div>
+      <datalist id="groupList"></datalist>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2><span class="step">3</span>분석 설정</h2><button id="btnResetParams" class="btn tiny ghost">기본값</button></div>
+      <div id="params" class="params"></div>
+    </section>
+  </aside>
+
+  <main class="center">
+    <div class="viewer-bar">
+      <div class="vb-title"><strong id="curTitle">사진을 불러와 주세요</strong><span id="curSub"></span></div>
+      <div class="vb-tools">
+        <div id="layers" class="layers"></div>
+        <details class="gain-menu"><summary>밝기</summary><div id="gains" class="gains"></div></details>
+        <div class="zoom">
+          <button id="zoomOut" title="축소" aria-label="축소">−</button>
+          <button id="zoomFit" title="화면에 맞추기 (더블클릭)">맞춤</button>
+          <button id="zoomIn" title="확대" aria-label="확대">+</button>
+        </div>
+        <button id="btnPng" class="btn tiny ghost" title="윤곽과 번호가 그려진 확인용 그림 저장">그림 저장</button>
+      </div>
+    </div>
+    <div class="viewer">
+      <canvas id="cv"></canvas>
+      <div id="tip" class="tip"></div>
+      <div id="empty" class="empty show">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="32" rx="26" ry="20" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><circle cx="30" cy="32" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <p>왼쪽에 현미경 사진을 넣으면 여기서 겹쳐 보고,<br>핵(하늘색)과 세포(노란색) 윤곽을 확인할 수 있어요.</p>
+      </div>
+      <div id="busy" class="busy"><i></i><span>처리 중…</span></div>
+    </div>
+    <div id="alignBar" class="align-bar disabled"></div>
+  </main>
+
+  <aside class="right">
+    <div class="tabs" role="tablist">
+      <button data-tab="img" class="active" role="tab">이 세트</button>
+      <button data-tab="all" role="tab">전체 요약</button>
+    </div>
+    <div id="tab-img" class="tab-body"></div>
+    <div id="tab-all" class="tab-body hidden"></div>
+  </aside>
+</div>
+
+<footer class="statusbar"><span id="status">준비됨</span><span class="kbd-hint">방향키: 채널 위치 1px · Shift+방향키: 10px · X: 선택한 세포 빼기/넣기 · 휠: 확대 · 끌기: 이동</span></footer>
+
+<div id="help" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="modal-card">
+    <button class="close" aria-label="닫기">×</button>
+    <h2 id="helpTitle">사용법</h2>
+    <ol class="steps">
+      <li><b>사진 넣기</b> — 위상차(흑백), DAPI(파란색), TRITC(빨간색) 사진을 끌어다 놓아요. 여러 시야를 한 번에 넣어도 돼요.
+        자동으로 세트가 만들어지는데, 틀리면 세트 카드에서 칸마다 사진을 다시 골라요.</li>
+      <li><b>그룹 이름 정하기</b> — 세트 카드의 "그룹"에 대조군·처리군처럼 실험 조건을 적어요. 엑셀 요약이 그룹별로 나와요.</li>
+      <li><b>채널 위치 확인</b> — 사진을 넣으면 위상차·TRITC를 DAPI에 자동으로 맞춰요. 화면에서 겹침이 어긋나 보이면
+        아래 "채널 위치 맞추기"에서 채널을 고르고 방향키로 1픽셀씩 맞춰요. 장비 때문에 늘 같은 만큼 밀린다면 "모든 세트에 같은 값"을 눌러요.</li>
+      <li><b>분할 확인</b> — 하늘색 = 핵, 노란색 = 세포 바깥 경계예요. 그 사이(경계 여유만큼 뺀 부분)가 세포질로 측정돼요.
+        잘못 잡힌 세포는 눌러서 "이 세포 빼기" (또는 X 키). 전체적으로 이상하면 왼쪽 "분석 설정"을 조절해요.</li>
+      <li><b>엑셀로 저장</b> — 요약 · 사진별 · 세포별 · 제외된 세포 · 설정 시트가 만들어져요.</li>
+    </ol>
+    <div class="formula">
+      <div><b>Fn/c</b> = (핵 평균 − 배경) ÷ (세포질 평균 − 배경)</div>
+      <div><b>핵 %</b> = (핵 − 배경) ÷ ((핵 − 배경) + (세포질 − 배경)) × 100</div>
+    </div>
+    <p class="muted small">엑셀 "세포별" 시트의 배경 칸은 VLOOKUP으로 자기 사진의 배경값을 찾아와요. 그래서 F4($)로 고정한 칸을 샘플마다 다시 맞출 필요가 없고,
+      "사진별" 시트의 노란 칸(적용 배경)을 고치면 모든 값이 자동으로 다시 계산돼요.</p>
+    <p class="muted small">정량 비교에는 현미경 원본(16비트 TIFF)을 권장해요. 현미경 전용 파일(.czi, .nd2, .lif 등)은 Fiji에서 열어 TIFF로 저장한 뒤 넣어 주세요.
+      모든 계산은 이 컴퓨터 안에서만 이뤄지고, 사진은 어디에도 올라가지 않아요.</p>
+    <div class="credit">
+      <img class="credit-logo" src="img/longarmmonkey.png" alt="Long Arm Monkey 로고" width="76" height="76">
+      <dl class="credit-info">
+        <dt>만든 곳</dt><dd id="creditName"></dd>
+        <dt id="creditContactLabel">기술문의</dt><dd id="creditContact"></dd>
+        <dt>버전</dt><dd id="creditVersion"></dd>
+      </dl>
+    </div>
+  </div>
+</div>
+<div id="helpPop" class="help-pop" role="tooltip"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/credit.js"></script>
+<script src="js/improc.js"></script>
+<script src="js/align.js"></script>
+<script src="js/imageio.js"></script>
+<script src="js/analysis.js"></script>
+<script src="js/xlsx.js"></script>
+<script src="js/report.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

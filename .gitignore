@@ -1,0 +1,15 @@
+# 빌드 결과물 (exe·HTML은 GitHub Releases로 배포)
+dist/FncMate.exe
+dist/FncMate.html
+build/
+
+# 실험 사진 (공개하지 않음)
+samples/
+
+# 개발용
+.claude/
+.devout/
+node_modules/
+*.log
+Thumbs.db
+.DS_Store
