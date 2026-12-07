@@ -1,0 +1,10 @@
+Fn/c 메이트 (Fn/c Mate)
+Copyright (c) 2026 Long Arm Monkey (롱암몽키)
+
+The source code is licensed under the MIT License (see LICENSE).
+
+The "Long Arm Monkey" / "롱암몽키" name and the monkey logo
+(assets/longarmmonkey-logo.webp, src/img/longarmmonkey.png) are not covered
+by the MIT License. They may not be used to endorse or promote derived works
+without prior written permission. If you redistribute a modified version,
+please remove or replace the logo and update src/js/credit.js.

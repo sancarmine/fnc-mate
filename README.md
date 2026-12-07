@@ -60,4 +60,4 @@ node tools/serve.mjs 5178
 ## 라이선스
 
 코드는 [MIT 라이선스](LICENSE)로 누구나 자유롭게 쓰고 고치고 다시 배포할 수 있다.
-단, "롱암몽키 / Long Arm Monkey" 이름과 원숭이 로고(`assets/longarmmonkey-logo.webp`, `src/img/longarmmonkey.png`)는 MIT 라이선스에 포함되지 않는다. 고쳐서 따로 배포할 때는 로고를 빼거나 바꾸고, `src/js/credit.js`의 만든 곳 정보도 바꿔 주면 된다.
+단, "롱암몽키 / Long Arm Monkey" 이름과 원숭이 로고(`assets/longarmmonkey-logo.webp`, `src/img/longarmmonkey.png`)는 MIT 라이선스에 포함되지 않는다([NOTICE](NOTICE)). 고쳐서 따로 배포할 때는 로고를 빼거나 바꾸고, `src/js/credit.js`의 만든 곳 정보도 바꿔 주면 된다.
